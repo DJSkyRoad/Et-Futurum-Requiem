@@ -132,6 +132,8 @@ public class ConfigBlocksItems extends ConfigBase {
 	public static boolean enableSoulSoil;
 	public static boolean enableSoulLighting;
 
+    public static boolean enableScaffolding;
+
 	// Wilds Update
 	public static boolean enableMud;
 
@@ -304,6 +306,8 @@ public class ConfigBlocksItems extends ConfigBase {
 		enableOldBaseDaylightSensor = getBoolean("enableOldBaseDaylightSensor", catBlockFunc, false, "Enable the old Et Futurum daylight sensor block. Should be enabled if you still have the old Et Futurum copy of the non-inverted daylight detector that need to be converted.");
 
 		enableTarget = getBoolean("enableTarget", catBlockFunc, true, "Enables target block from 1.16");
+
+        enableScaffolding = getBoolean("enableScaffolding", catBlockFunc, true, "Enables scaffolding from 1.14");
 
 		//Misc Blocks
 		enableVanillaFences = getBoolean("enableVanillaFences", catBlockMisc, true, "Enables variant fences for materials available natively in Minecraft 1.7");

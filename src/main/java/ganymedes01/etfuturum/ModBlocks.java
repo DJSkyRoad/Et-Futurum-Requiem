@@ -114,6 +114,7 @@ import ganymedes01.etfuturum.blocks.BlockPurpurPillar;
 import ganymedes01.etfuturum.blocks.BlockPurpurSlab;
 import ganymedes01.etfuturum.blocks.BlockRedSandstone;
 import ganymedes01.etfuturum.blocks.BlockRedSandstoneSlab;
+import ganymedes01.etfuturum.blocks.BlockScaffolding;
 import ganymedes01.etfuturum.blocks.BlockSculk;
 import ganymedes01.etfuturum.blocks.BlockSculkCatalyst;
 import ganymedes01.etfuturum.blocks.BlockSeaLantern;
@@ -164,6 +165,7 @@ import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockLantern;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockGlowLichen;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockNewDoor;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockRedSandstone;
+import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockScaffolding;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockShulkerBox;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockSign;
 import ganymedes01.etfuturum.blocks.itemblocks.ItemBlockWithTooltip;
@@ -511,6 +513,7 @@ public enum ModBlocks {
 	LAVA_CAULDRON(ConfigBlocksItems.enableLavaCauldrons, new BlockLavaCauldron(), null),
 	POTION_CAULDRON(ConfigBlocksItems.enablePotionCauldron, new BlockPotionCauldron(), null),
 	BUBBLE_COLUMN(ConfigBlocksItems.enableBubbleColumns, new BlockBubbleColumn(new Block[]{Blocks.soul_sand}, new Block[]{MAGMA.get()}), null),
+    SCAFFOLDING(ConfigBlocksItems.enableScaffolding, new BlockScaffolding(), ItemBlockScaffolding.class),
 
 	// barrels + iron barrels
 	BARREL(ConfigBlocksItems.enableBarrel, new BlockBarrel(TileEntityBarrel.BarrelType.VANILLA), ItemBlockBarrel.class),
