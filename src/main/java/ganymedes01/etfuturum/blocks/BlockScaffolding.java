@@ -12,6 +12,7 @@ import ganymedes01.etfuturum.client.sound.ModSounds;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.entity.item.EntityFallingBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
@@ -115,7 +116,14 @@ public class BlockScaffolding extends BaseBlock {
         int meta = worldIn.getBlockMetadata(x, y, z);
         int newDistance = getDistance(worldIn, new BlockPos(x, y, z));
         int oldDistance = DISTANCE.getValue(worldIn, x , y, z);
-        if (newDistance != oldDistance) {
+        if (newDistance == 7) {
+            if (oldDistance == 7) {
+                EntityFallingBlock scaffolding = new EntityFallingBlock(worldIn, x + 0.5, y + 0.5, z + 0.5, this, meta);
+                worldIn.spawnEntityInWorld(scaffolding);
+            } else {
+                worldIn.func_147480_a/*destroyBlock*/(x, y, z, true);
+            }
+        } else if (newDistance != oldDistance) {
             worldIn.setBlockMetadataWithNotify(x, y, z, DISTANCE.getMetaPrimitive(newDistance, meta), 3);
         }
     }
