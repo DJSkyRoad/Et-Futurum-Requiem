@@ -18,6 +18,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import java.util.Random;
+
 public class BlockScaffolding extends BaseBlock {
 
     private IIcon topIcon;
@@ -71,7 +73,7 @@ public class BlockScaffolding extends BaseBlock {
         Block blockBelow = world.getBlock(pos.x, pos.y - 1, pos.z);
         int distance = 7;
         if (blockBelow instanceof BlockScaffolding) {
-            distance = DISTANCE.getIntValue(world, pos.x, pos.y, pos.z);
+            distance = DISTANCE.getIntValue(world, pos.x, pos.y - 1, pos.z);
         } else if (World.doesBlockHaveSolidTopSurface(world, pos.x, pos.y - 1, pos.z)) {
             return 0;
         }
@@ -81,7 +83,7 @@ public class BlockScaffolding extends BaseBlock {
             Block relativeState = world.getBlock(relativePos.x, relativePos.y, relativePos.z);
 
             if (relativeState instanceof BlockScaffolding) {
-                distance = Math.min(distance, DISTANCE.getIntValue(world, relativePos.x, relativePos.y, relativePos.z));
+                distance = Math.min(distance, DISTANCE.getIntValue(world, relativePos.x, relativePos.y, relativePos.z) + 1);
                 if (distance == 1) {
                     break;
                 }
@@ -89,6 +91,40 @@ public class BlockScaffolding extends BaseBlock {
         }
 
         return distance;
+    }
+
+    @Override
+    public int onBlockPlaced(World worldIn, int x, int y, int z, int side, float subX, float subY, float subZ, int meta) {
+        return DISTANCE.getMetaPrimitive(getDistance(worldIn, new BlockPos(x, y, z)), 0);
+    }
+
+    @Override
+    public boolean canPlaceBlockAt(World worldIn, int x, int y, int z) {
+        return super.canPlaceBlockAt(worldIn, x, y, z) && getDistance(worldIn, new BlockPos(x, y, z)) < 7;
+    }
+
+    @Override
+    public void onBlockAdded(World worldIn, int x, int y, int z) {
+        if (!worldIn.isRemote) {
+            worldIn.scheduleBlockUpdate(x, y, z, this, 1);
+        }
+    }
+
+    @Override
+    public void updateTick(World worldIn, int x, int y, int z, Random random) {
+        int meta = worldIn.getBlockMetadata(x, y, z);
+        int newDistance = getDistance(worldIn, new BlockPos(x, y, z));
+        int oldDistance = DISTANCE.getValue(worldIn, x , y, z);
+        if (newDistance != oldDistance) {
+            worldIn.setBlockMetadataWithNotify(x, y, z, DISTANCE.getMetaPrimitive(newDistance, meta), 3);
+        }
+    }
+
+    @Override
+    public void onNeighborBlockChange(World worldIn, int x, int y, int z, Block neighbor) {
+        if (!worldIn.isRemote) {
+            worldIn.scheduleBlockUpdate(x, y, z, this, 1);
+        }
     }
 
     @Override
