@@ -1,5 +1,6 @@
 package ganymedes01.etfuturum;
 
+import com.gtnewhorizon.gtnhlib.client.model.loading.ModelRegistry;
 import cpw.mods.fml.common.Mod;
 import cpw.mods.fml.common.Mod.EventHandler;
 import cpw.mods.fml.common.Mod.Instance;
@@ -280,6 +281,8 @@ public class EtFuturum {
 			GrayscaleWaterResourcePack.inject();
 
 			DynamicSoundsResourcePack.inject();
+
+            ModelRegistry.registerModid(MOD_ID);
 		}
 
 		if (ConfigExperiments.netherDimensionProvider) {
