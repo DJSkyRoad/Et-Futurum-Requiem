@@ -6,6 +6,7 @@ import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
+import ganymedes01.etfuturum.client.sound.ModSounds;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.ItemStack;
@@ -25,6 +26,7 @@ public class BlockScaffolding extends BaseBlock {
         setNames("scaffolding");
         setCreativeTab(EtFuturum.creativeTabBlocks);
         setHardness(0);
+        setBlockSound(ModSounds.soundScaffolding);
 
         BOTTOM = new BooleanBlockProperty() {
 

@@ -153,6 +153,7 @@ public class ModSounds {
 			return Reference.MCAssetVer + ":entity.painting.place";
 		}
 	}.setDisabledSound(Block.soundTypeWood);
+    public static final SoundType soundScaffolding = new CustomSound("scaffolding", true).setDisabledSound(Block.soundTypeWood);
 
 	public static class CustomSound extends SoundType {
 
