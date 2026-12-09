@@ -1,17 +1,22 @@
 package ganymedes01.etfuturum.blocks;
 
+import com.gtnewhorizon.gtnhlib.blockpos.BlockPos;
 import com.gtnewhorizon.gtnhlib.blockstate.core.BlockPropertyTrait;
 import com.gtnewhorizon.gtnhlib.blockstate.properties.BooleanBlockProperty;
+import com.gtnewhorizon.gtnhlib.blockstate.properties.IntegerBlockProperty;
 import com.gtnewhorizon.gtnhlib.blockstate.registry.BlockPropertyRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import ganymedes01.etfuturum.EtFuturum;
 import ganymedes01.etfuturum.client.sound.ModSounds;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 
 public class BlockScaffolding extends BaseBlock {
 
@@ -19,7 +24,11 @@ public class BlockScaffolding extends BaseBlock {
     private IIcon sideIcon;
     private IIcon bottomIcon;
 
+    public static final IntegerBlockProperty.IntegerMetaBlockProperty DISTANCE
+        = new IntegerBlockProperty.BitPackedIntegerMetaBlockProperty("distance", 0b0111, 0);
     public final BooleanBlockProperty BOTTOM;
+
+    private static final ForgeDirection[] HORIZONTAL = {ForgeDirection.NORTH, ForgeDirection.SOUTH, ForgeDirection.WEST, ForgeDirection.EAST};
 
     public BlockScaffolding() {
         super(Material.wood);
@@ -27,6 +36,8 @@ public class BlockScaffolding extends BaseBlock {
         setCreativeTab(EtFuturum.creativeTabBlocks);
         setHardness(0);
         setBlockSound(ModSounds.soundScaffolding);
+
+        BlockPropertyRegistry.registerProperty(this, DISTANCE);
 
         BOTTOM = new BooleanBlockProperty() {
 
@@ -43,7 +54,7 @@ public class BlockScaffolding extends BaseBlock {
 
             @Override
             public Boolean getValue(IBlockAccess world, int x, int y, int z) {
-                return true; // for now
+                return DISTANCE.getValue(world, x, y, z) != 0 && world.getBlock(x, y - 1, z) != BlockScaffolding.this;
             }
 
             @Override
@@ -53,6 +64,31 @@ public class BlockScaffolding extends BaseBlock {
         };
 
         BlockPropertyRegistry.registerProperty(this, BOTTOM);
+    }
+
+    public static int getDistance(IBlockAccess world, BlockPos pos) {
+        BlockPos relativePos = new BlockPos();
+        Block blockBelow = world.getBlock(pos.x, pos.y - 1, pos.z);
+        int distance = 7;
+        if (blockBelow instanceof BlockScaffolding) {
+            distance = DISTANCE.getIntValue(world, pos.x, pos.y, pos.z);
+        } else if (World.doesBlockHaveSolidTopSurface(world, pos.x, pos.y - 1, pos.z)) {
+            return 0;
+        }
+
+        for (ForgeDirection direction : HORIZONTAL) {
+            relativePos.set(pos.x + direction.offsetX, pos.y + direction.offsetY, pos.z + direction.offsetZ);
+            Block relativeState = world.getBlock(relativePos.x, relativePos.y, relativePos.z);
+
+            if (relativeState instanceof BlockScaffolding) {
+                distance = Math.min(distance, DISTANCE.getIntValue(world, relativePos.x, relativePos.y, relativePos.z));
+                if (distance == 1) {
+                    break;
+                }
+            }
+        }
+
+        return distance;
     }
 
     @Override
